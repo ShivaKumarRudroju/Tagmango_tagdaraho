@@ -21,8 +21,8 @@ export default function LandingPage() {
               Bought our product from a store?
             </h1>
             <p className="mt-2 text-lg text-[#4A4438]">
-              Upload your bill and unlock your free course — takes under two
-              minutes.
+              Upload your bill and unlock your free course — takes under 90
+              seconds.
             </p>
 
             <div className="mt-8">

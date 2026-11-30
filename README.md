@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Tagda Raho Retail Bill Unlock
 
-## Getting Started
+Next.js app for collecting buyer details, parsing retail receipts with Claude
+Vision, and matching bill items to eligible courses.
 
-First, run the development server:
+## Local development
+
+Install dependencies and run the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Add your Anthropic API key to `.env.local` (never commit this file):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+ANTHROPIC_API_KEY=
+# Optional; defaults to claude-haiku-5-5
+ANTHROPIC_MODEL=
+```
 
-## Learn More
+The bill scanner accepts JPG, PNG, GIF, WebP, and PDF files up to 10 MB. The
+model extracts the merchant, purchase date, and full basket at
+`POST /api/parse-bill`.
 
-To learn more about Next.js, take a look at the following resources:
+## Product and course matching
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Add the verified product catalog and course IDs to
+`src/lib/product-course-map.js`. The project intentionally ships with an empty
+map rather than example products that could incorrectly unlock a course.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Integrations not yet enabled
 
-## Deploy on Vercel
+`POST /api/submit` is deliberately unavailable until the TagMango enrollment
+API contract and Google Sheets service-account configuration are provided. The
+current app will not claim a course was unlocked before those services confirm
+it. The bill image is also not yet persisted to Vercel Blob; add that integration
+and its token before production use.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before production, provide the product-to-course catalog, TagMango API docs and
+credentials, Google Sheet ID and service-account credentials, and Vercel Blob
+configuration for bill-image retention.
